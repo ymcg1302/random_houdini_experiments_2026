@@ -128,6 +128,105 @@ tail = max(tail - 0.2, 0);
 
 ---
 
+---
+
+# Adding a Base Tree Colour
+
+By default, points outside the comet are black because the colour is derived entirely from the `tail` value.
+
+Original:
+
+```c
+@Cd = set(tail, tail*0.8, tail*0.2);
+```
+
+This creates:
+
+```text
+Black Points
+      +
+Gold Comet
+```
+
+---
+
+## Add a Green Tree
+
+```c
+vector treeColor = set(0, 0.2, 0);
+
+vector cometColor = set(tail, tail*0.8, tail*0.2);
+
+@Cd = treeColor + cometColor;
+```
+
+### Result
+
+```text
+Green Spiral
+      +
+Moving Gold Comet
+```
+
+The spline remains green while the comet travels around it.
+
+---
+
+## Adjusting Tree Brightness
+
+| Code | Result |
+|--------|--------|
+| `set(0, 0.1, 0)` | Dark pine green |
+| `set(0, 0.2, 0)` | Medium green |
+| `set(0, 0.4, 0)` | Bright green |
+| `set(0, 0.6, 0)` | Very bright green |
+
+---
+
+## Alternative: Blend Between Colours
+
+Instead of adding colours together, interpolate between them:
+
+```c
+vector treeColor = set(0, 0.2, 0);
+
+vector cometColor = set(1, 0.8, 0.2);
+
+@Cd = lerp(treeColor, cometColor, tail);
+```
+
+### Result
+
+| Tail Value | Colour |
+|------------|---------|
+| `0` | Green |
+| `0.5` | Yellow-green |
+| `1` | Gold |
+
+This creates a smoother transition between the tree colour and the comet colour.
+
+---
+
+## Current Green + Gold Version
+
+```c
+float pos = 1 - frac(@Time * 0.2);
+
+float dist = abs(@curveu - pos);
+
+float tail = fit(dist, 0, 0.045, 1, 0);
+
+tail = max(tail - 0.2, 0);
+
+vector treeColor = set(0, 0.2, 0);
+
+vector cometColor = set(tail, tail*0.8, tail*0.2);
+
+@Cd = treeColor + cometColor;
+```
+
+---
+
 # Visual Interpretation
 
 ## Position
