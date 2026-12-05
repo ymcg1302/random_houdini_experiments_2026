@@ -173,6 +173,7 @@ I'd definitely add these to your GitHub notes as a Future Experiments section:
 - [ ] Cinderella Sparkles
 - [ ] The Mummy (1999) Mirror Reflection Effect
 - [ ] Swarming Beetles / Boids Simulation
+- [ ] Others: hand rig (Ari), node-based texturing (Substance Designer and Unreal), more intense later (like Blender trials, XGen and more).
 
 ## Goal
 
